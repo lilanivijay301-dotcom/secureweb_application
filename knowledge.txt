@@ -1,0 +1,99 @@
+1. What is OWASP?
+OWASP stands for Open Web Application Security Project. It is a volunteer-driven, non-profit organization dedicated to sharing knowledge and developing open-source software that promotes a better understanding of web application security. It was founded in September 2000.
+2. What is the OWASP Top 10?
+The OWASP Top 10 is a list of the 10 most critical web application security vulnerabilities. It is regularly updated and serves as a standard guideline for developers and security professionals to identify and fix the most common and dangerous web security risks.
+3. What is the purpose of OWASP guidelines?
+OWASP guidelines serve as a checklist for developers to achieve a minimum standard of secure web application development. They help identify, prevent, and fix security vulnerabilities throughout the software development lifecycle (SDLC).
+4. What is the OWASP Testing Project?
+ The OWASP Testing Project is a framework that helps organizations understand what comprises a security testing program. It covers scope of testing, principles of testing, testing techniques, and a structured OWASP testing framework across all SDLC phases.
+5. What is the QEMSWA model?
+ QEMSWA stands for Quality Enhancement Model for Secured Web Applications. It is a 5-phase security model proposed to systematically address web application security throughout the development lifecycle, integrating best practices and proactive strategies.
+6. What are the 5 phases of the QEMSWA model?
+ The 5 phases of QEMSWA are: (1) Assessment Phase - identify assets and vulnerabilities, (2)
+Requirement Analysis - define security needs, (3) Development Practices - secure coding, (4) Testing Strategies - static/dynamic/penetration testing, (5) Continuous Monitoring - real-time surveillance.
+7. What is threat modelling?
+Threat modelling is a technique used to help system designers think about security threats their systems will face. It involves decomposing the application, classifying assets, exploring potential vulnerabilities and threats, and creating mitigation strategies. It should be done early in the SDLC.
+9. What is the SDLC?
+SDLC stands for Software Development Life Cycle. It is a process used to develop software that includes phases such as planning, system analysis, design, implementation, and testing. Security must be integrated into each phase to build secure web applications.
+10. What is the window of vulnerability?
+ The window of vulnerability is the time period between when a security vulnerability is discovered and when a patch is installed across all affected systems. This window is shrinking as attackers develop automated attacks faster, making early security testing critical.
+11. What is SQL Injection?
+SQL Injection is an attack where hackers insert malicious SQL code into input fields of a web application to manipulate database queries. This can allow unauthorized access to sensitive data, modification of database content, or even complete data loss. It is rated as a HIGH severity vulnerability.
+12. How does SQL Injection work?
+In a SQL Injection attack, the attacker enters malicious SQL statements into input fields (like login forms or search boxes). If the application does not properly validate input, these statements are executed by the database server, allowing the attacker to access or manipulate data.
+13. What is the risk level of SQL Injection?
+SQL Injection is rated as HIGH severity. It can allow attackers to execute malicious SQL queries against the database, potentially leading to unauthorized access to sensitive data, modification of records, deletion of data, or complete database compromise.
+14. How can SQL Injection be prevented?
+SQL Injection can be prevented by using: parameterized queries/prepared statements, stored procedures, input validation and sanitization, escaping user-supplied input, enforcing least privilege for database accounts, using Web Application Firewalls (WAF), and disabling database error messages on live sites.
+15. What is a parameterized query?
+A parameterized query (also called a prepared statement) is a technique where SQL query structure is defined separately from user input data. The input is treated as a parameter, not part of the SQL command, preventing attackers from injecting malicious SQL code into the query.
+16. What is SQLMAP tool?
+SQLMAP is an open-source penetration testing tool used specifically for detecting and exploiting SQL injection vulnerabilities in web applications. It automates the process of identifying SQL injection flaws and can be used to test database security during penetration testing.
+17. What is input validation in SQL Injection prevention?
+Input validation is the process of checking all user-supplied data before it is processed by the application. For SQL Injection prevention, it involves verifying data types, lengths, formats, and patterns, and rejecting any input that contains SQL keywords or special characters used in attacks.
+18. What are stored procedures?
+Stored procedures are pre-compiled SQL code stored in the database that can be called by the application. When properly coded, they are less vulnerable to SQL injection because they separate SQL code from user input, reducing the risk of malicious queries being executed.
+19. What is XSS (Cross-Site Scripting)?
+ XSS is a client-side code injection attack where malicious scripts are injected into web pages viewed by other users. The attacker executes malicious JavaScript in the victim's browser, which can steal session cookies, redirect users, or perform actions on their behalf without consent.
+20. What are types of XSS attacks?
+ There are three main types of XSS attacks: (1) Stored XSS - malicious script is permanently stored on the server, (2) Reflected XSS - script is reflected off the web server in an error message or search result, (3) DOM-based XSS - attack occurs in the Document Object Model of the browser.
+ 21. How can XSS be prevented?
+ XSS can be prevented by: input validation and sanitization (removing script tags), output encoding of user-supplied data, implementing Content Security Policy (CSP), setting HttpOnly flag for cookies, using X-XSS-Protection header, regular scanning, and treating all user input as untrusted/public.
+ 22. What is Content Security Policy (CSP)?
+ Content Security Policy (CSP) is a security header that tells browsers which content sources are trusted. It whitelists trusted content sources and disables inline script execution, making it much harder for attackers to inject malicious scripts. It is vital for mitigating XSS attacks.
+23. What is stored XSS?
+Stored XSS (also called persistent XSS) occurs when malicious scripts submitted by an attacker are permanently stored on the target server (e.g., in a database or comment field). Every user who visits the affected page receives the malicious script and it executes in their browser.
+24. What is reflected XSS?
+Reflected XSS occurs when malicious scripts are embedded in a URL or form input and reflected back to the user by the web server in an error message or search result. The attacker tricks the victim into clicking a malicious link that contains the script in the URL parameter.
+25. What is broken authentication?
+ Broken authentication refers to weaknesses in authentication mechanisms that allow attackers to compromise passwords, keys, or session tokens, or to exploit other implementation flaws to assume other users' identities. It is one of the OWASP Top 10 most critical vulnerabilities.
+26. What is session hijacking?
+Session hijacking is an attack where an attacker steals a user's valid session ID to impersonate them on a web application. The attacker can obtain session IDs through XSS, network sniffing, or man-in-the-middle attacks, then use the stolen ID to gain unauthorized access.
+27. What is brute force attack?
+A brute force attack is a method where attackers systematically try all possible combinations of passwords or credentials until the correct one is found. Automated tools try thousands of combinations per second. Prevention includes account lockout, CAPTCHA, and multi-factor authentication.
+28. What is multi-factor authentication?
+Multi-factor authentication (MFA) is a security mechanism that requires users to provide two or more verification factors to access an application. Factors include something you know (password), something you have (phone/token), or something you are (biometric). MFA significantly reduces unauthorized access risk.
+29. What is session management?
+Session management is the process of securely handling user sessions from login to logout. It involves creating, maintaining, and destroying session tokens. Secure session management prevents session hijacking and fixation attacks by using secure, random session IDs and properly expiring sessions.
+30. What is cookie security?
+Cookie security involves properly configuring cookies to protect user data. Key practices include setting the HttpOnly flag (prevents JavaScript access), Secure flag (HTTPS only transmission), SameSite attribute (prevents CSRF), and appropriate expiration times. Missing these flags creates security vulnerabilities.
+31.What is the SSDF?
+It is a set of high-level secure software development practices to be integrated into existing SDLCs.
+32. What is the primary goal of the framework?
+The goal is to reduce the number of vulnerabilities in released software and minimize their impact.
+33. What does "Shift Left" mean in this context?
+It refers to addressing security concerns as early as possible in the software development process.
+34. Who is the target audience for this document?
+It is designed for both software producers (developers) and software acquirers (organizations buying software).
+35.What is the "Prepare the Organization (PO)" group?
+This group focuses on ensuring people, processes, and technology are ready for secure development.
+36.What is the purpose of "Protect the Software (PS)"?
+It aims to protect all components of the software from unauthorized access and tampering.
+37.What is "Produce Well-Secured Software (PW)"?
+This practice ensures software is developed with minimal security vulnerabilities in its releases.
+38.What does "Respond to Vulnerabilities (RV)" involve?
+It covers identifying and fixing residual vulnerabilities in software after it has been released.
+39.Why is a "supporting toolchain" important (PO.3)?
+Automation reduces human error and ensures security practices are applied consistently and at scale.
+40.What is the role of a Software Bill of Materials (SBOM)?
+It provides a list of components to help track provenance and manage supply chain risks.
+41.How does the SSDF handle third-party components?
+Producers must verify the integrity and security of any external code or libraries used.
+42. What is risk modeling (PW.1.1)?
+It is the process of identifying and assessing security risks to ensure the software is "secure by design."
+43. How is software integrity verified (PS.2)?
+Integrity is checked using cryptographic hashes, digital signatures, or code-signing certificates.
+44. What is the purpose of a secure coding policy (PO.1)?
+It establishes clear organizational requirements and standards for writing secure code.
+45. How should developers handle "hardcoded" secrets?
+Policies should strictly forbid embedding clear-text passwords or keys directly into the source code.
+46.What is the benefit of static and dynamic analysis?
+These automated tests find security flaws in code and running applications before they reach production.
+47.What should be done when a vulnerability is reported (RV.1)?
+The organization should have a formal process to receive, review, and prioritize vulnerability reports.
+48.Why is root cause analysis necessary (RV.2)?
+It identifies the underlying failure in the SDLC to prevent similar vulnerabilities in the future.
+49.Can the SSDF be applied to IoT or ICS?
+Yes, the framework is flexible enough to apply to various sectors including Industrial Control and IoT.
+50.Is the SSDF a mandatory checklist?
+No, it is a risk-based framework meant to be tailored to an organization’s specific needs.
